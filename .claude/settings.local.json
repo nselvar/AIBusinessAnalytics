@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod +x run_all.sh)",
+      "Bash(./run_all.sh)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss:*)",
+      "Bash(./node_modules/.bin/tailwindcss init:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(xargs kill:*)",
+      "Bash(cd frontend:*)",
+      "Bash(rm:*)",
+      "Bash(npm run:*)",
+      "Bash(pkill -f \"next|node|uvicorn\")",
+      "Bash(DEBUG=*)",
+      "Bash(NODE_OPTIONS='--inspect' npm run dev)",
+      "Bash(pkill -f \"next|uvicorn|node.*next\")",
+      "Bash(curl:*)",
+      "Bash(source .venv/bin/activate)",
+      "Bash(pip install:*)",
+      "Bash(chmod +x ./run_all.sh)",
+      "Bash(psql -d insightforge -c \"\\\\dt\")",
+      "Bash(chmod +x run.sh)",
+      "Bash(./run.sh)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(pkill -f 'uvicorn backend.main:app')",
+      "Bash(bash:*)"
+    ]
+  }
+}

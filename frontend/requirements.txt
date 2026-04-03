@@ -1,0 +1,5 @@
+# InsightForge Frontend Requirements (Next.js/React)
+next
+react
+react-dom
+

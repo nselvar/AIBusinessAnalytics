@@ -1,0 +1,17 @@
+# FastAPI requirements for InsightForge backend
+fastapi
+uvicorn
+asyncpg
+sqlalchemy
+pydantic
+python-dotenv
+pgvector
+psycopg2-binary
+openai
+langchain
+langgraph
+pandas
+duckdb
+alembic
+python-multipart
+

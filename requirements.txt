@@ -1,0 +1,38 @@
+# InsightForge Project Requirements
+
+## Backend (Python)
+- fastapi
+- uvicorn
+- asyncpg
+- sqlalchemy
+- pydantic
+- python-dotenv
+- pgvector
+- psycopg2-binary
+- openai
+- langchain
+- langgraph
+- pandas
+- duckdb
+- alembic
+- langchain
+- langgraph
+- openai
+- pandas
+- scikit-learn
+- scipy
+- .plotly
+
+## Frontend (Node.js)
+- next
+- react
+- react-dom
+
+## System
+- Python 3.9+
+- Node.js 18+
+- PostgreSQL 13+
+
+## Setup
+- See docs/setup.md for instructions
+

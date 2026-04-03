@@ -1,0 +1,678 @@
+Absolutely — here’s a much more detailed PRD grounded in your attached problem statement and expanded into a production-grade product spec. The source document defines the core problem, objectives, and expected capabilities: analyze business data, generate insights and recommendations, visualize insights, implement RAG, integrate memory, evaluate the model, and provide a user interface.  ￼
+
+PRD: InsightForge
+
+AI-Powered Business Intelligence Assistant
+
+1. Product summary
+
+InsightForge is an AI-powered Business Intelligence Assistant that enables business users to ask natural-language questions over organizational data and receive grounded insights, recommendations, and visualizations. The product is designed to reduce dependence on manual dashboard creation, SQL expertise, and static reports by combining LLM reasoning, retrieval over business context, and structured analytics. This directly extends the problem statement’s goal of helping organizations transform accumulated data into actionable insights using LLMs and RAG.  ￼
+
+2. Problem statement
+
+Organizations generate large volumes of business data, but many cannot reliably convert that data into decisions. Smaller organizations are especially constrained because modern BI platforms often require specialized tooling, analysts, or technical skills. The attached problem statement explicitly frames this gap and positions AI, especially LAG/LLM/RAG systems, as a way to make analysis and insight generation more accessible.  ￼
+
+Current pain points:
+	•	Business users cannot ask questions directly in plain English and get trustworthy answers.
+	•	Traditional dashboards answer only predefined questions.
+	•	Analysts spend too much time translating business questions into SQL and charts.
+	•	AI chatbots without grounding hallucinate, especially on organization-specific data.
+	•	Context from previous interactions is often lost, which makes follow-up analysis weak.
+
+3. Product vision
+
+Build a production-grade AI BI assistant that:
+	•	understands business questions in natural language,
+	•	retrieves relevant structured and unstructured context,
+	•	reasons over business metrics and relationships,
+	•	produces concise explanations and visualizations,
+	•	supports follow-up questions through session memory,
+	•	and remains grounded, inspectable, and extensible.
+
+4. Goals
+
+Primary goals
+	•	Enable natural-language access to business insights.
+	•	Produce grounded responses using RAG instead of pure generation.
+	•	Support analysis across sales, products, regions, customers, and statistical summaries, as called out in the source document.  ￼
+	•	Generate visual outputs to improve interpretation.  ￼
+	•	Support conversational continuity using memory.  ￼
+
+Secondary goals
+	•	Add relationship-aware reasoning using graph data.
+	•	Provide enterprise-ready extensibility via MCP tool interfaces.
+	•	Support model evaluation and observability consistent with the document’s LLMOps section.  ￼
+
+5. Non-goals
+
+For V1, InsightForge will not:
+	•	replace a full enterprise BI warehouse stack,
+	•	autonomously modify source business data,
+	•	support free-form spreadsheet uploads from arbitrary users without validation,
+	•	guarantee perfect causal explanations,
+	•	or function as a forecasting platform unless explicitly expanded later.
+
+6. Users and personas
+
+Business Analyst
+
+Needs quick summaries, product performance views, region comparisons, and customer segment analysis.
+
+Product Manager
+
+Needs answers like:
+	•	Why did conversion drop?
+	•	Which segments improved this month?
+	•	What products are underperforming?
+
+Operations / Sales Lead
+
+Needs:
+	•	sales trend explanations,
+	•	regional comparisons,
+	•	segment-specific recommendations.
+
+Executive / Founder
+
+Needs high-level summaries, outlier detection, and actionable recommendations without reading dashboards.
+
+7. User stories
+
+Core user stories
+	•	As a business user, I want to ask “What drove the decline in west region sales last quarter?” and receive a grounded explanation with supporting metrics.
+	•	As an analyst, I want to ask “Show product performance by month” and get both a textual summary and a chart.
+	•	As a PM, I want to ask follow-up questions like “What about enterprise customers?” without repeating the prior context.
+	•	As a non-technical user, I want the assistant to suggest possible follow-up questions and recommended drill-downs.
+
+Advanced user stories
+	•	As an analyst, I want the assistant to differentiate between document retrieval and metric computation.
+	•	As an admin, I want to inspect which tools and sources were used to generate a response.
+	•	As a product owner, I want the assistant’s answers evaluated for relevance and grounding.
+
+8. Success metrics
+
+Product metrics
+	•	Query success rate
+	•	Percentage of grounded answers with cited supporting data
+	•	User follow-up rate
+	•	Chart render success rate
+	•	Median response latency
+
+AI quality metrics
+	•	Retrieval precision@k
+	•	Hallucination rate
+	•	Answer relevance score
+	•	Groundedness score
+	•	Tool selection accuracy
+	•	Memory retention quality across follow-ups
+
+Engineering metrics
+	•	API p95 latency
+	•	Tool failure rate
+	•	Database query latency
+	•	embedding retrieval latency
+	•	graph traversal latency
+	•	frontend render time
+
+9. Functional requirements
+
+9.1 Natural-language query interface
+
+The system shall accept free-form business queries from the user and classify them into one or more categories:
+	•	descriptive analytics,
+	•	trend analysis,
+	•	segmentation,
+	•	relationship query,
+	•	recommendation request,
+	•	follow-up query,
+	•	visualization request.
+
+Examples:
+	•	“What are the top-performing products this quarter?”
+	•	“Why did revenue dip in the south region?”
+	•	“Show a monthly sales trend.”
+	•	“Which customer segments buy premium products?”
+
+9.2 Query classification and routing
+
+The system shall classify incoming queries and route them to the correct execution path:
+	•	structured metric retrieval,
+	•	semantic document retrieval,
+	•	graph traversal,
+	•	or mixed multi-tool execution.
+
+This extends the source doc’s requirement for prompt engineering, chain prompts, and RAG setup into a production routing layer.  ￼
+
+9.3 Structured analytics
+
+The system shall support:
+	•	sales performance by time period,
+	•	product and regional analysis,
+	•	customer segmentation by demographics,
+	•	and statistical measures such as median and standard deviation, exactly as specified in the attached document.  ￼
+
+9.4 RAG over business knowledge
+
+The system shall retrieve relevant context from:
+	•	business glossary,
+	•	metric definitions,
+	•	schema descriptions,
+	•	summary documents,
+	•	policy or reporting notes,
+	•	generated summaries,
+	•	and selected structured facts.
+
+The system shall use RAG to enhance accuracy, matching the source document’s explicit requirement to implement a RAG system and custom retrieval logic.  ￼
+
+9.5 Memory integration
+
+The system shall preserve conversational context across a session by storing and retrieving prior exchanges and rolling session summaries. This maps directly to the source requirement for memory integration to improve relevance across previous interactions.  ￼
+
+9.6 Insight generation
+
+The system shall return:
+	•	concise answer,
+	•	supporting evidence,
+	•	relevant metrics,
+	•	recommended next questions,
+	•	and optionally a chart specification.
+
+9.7 Visualization
+
+The system shall generate visualizations for:
+	•	sales trends,
+	•	product comparisons,
+	•	regional analysis,
+	•	and customer demographics/segmentation, matching the source document’s visualization requirements.  ￼
+
+9.8 Evaluation and observability
+
+The system shall support automated evaluation of answer quality and logging of execution traces, aligned with the source document’s model evaluation requirement.  ￼
+
+10. Non-functional requirements
+
+Performance
+	•	simple queries under 4 seconds p50
+	•	mixed/tool-heavy queries under 8 seconds p50
+	•	chart generation under 6 seconds p50
+
+Reliability
+	•	graceful degradation when one tool fails
+	•	fallback answer when graph or retrieval service is unavailable
+	•	no total system failure from a single dependency failure
+
+Security
+	•	scoped DB access
+	•	prompt/tool boundary controls
+	•	row-level access control if auth is added later
+	•	audit logs for query execution
+
+Explainability
+
+Each answer should expose:
+	•	which data sources were used,
+	•	what time range was analyzed,
+	•	and whether any answer components are inferred vs directly retrieved.
+
+11. Proposed tech stack
+
+11.1 Frontend
+	•	Next.js
+	•	Tailwind CSS
+	•	shadcn/ui
+	•	Recharts for dashboards and lightweight charting
+	•	optional Plotly integration for richer plots
+
+Why:
+	•	modern, high-demand stack
+	•	production-ready UI
+	•	stronger resume signal than Streamlit
+	•	supports real product UX
+
+11.2 Backend
+	•	FastAPI
+	•	Pydantic
+	•	Python async endpoints
+
+Why:
+	•	fast for AI orchestration
+	•	excellent for data + LLM workflows
+	•	clean API contracts
+	•	simple local setup
+
+11.3 LLM and orchestration
+	•	OpenAI GPT-4o / GPT-4o-mini
+	•	LangGraph for routing, tool orchestration, and multi-step logic
+	•	MCP for tool exposure and standardization
+
+Why:
+	•	LangGraph is stronger than basic chains for multi-agent workflows
+	•	MCP adds a modern, in-demand protocol layer for tools
+
+11.4 Data stores
+
+PostgreSQL + pgvector
+
+Use for:
+	•	app data
+	•	business tables
+	•	document chunks
+	•	embeddings
+	•	session memory
+	•	retrieval metadata
+
+Neo4j
+
+Use for:
+	•	relationship-aware reasoning
+	•	multi-hop queries
+	•	connected entity exploration
+
+This is optional by product stage, but useful if you want relationship intelligence beyond basic analytics.
+
+11.5 Analytics engine
+	•	DuckDB for local analytic SQL over files or staged datasets
+	•	pandas for computation and transformation
+
+Why:
+	•	fast local analytics
+	•	modern and in demand
+	•	strong bridge between dataset prep and BI querying
+
+11.6 Evaluation and tracing
+	•	LangSmith
+	•	structured application logs
+	•	optional OpenTelemetry
+
+12. System architecture
+
+High-level flow
+
+User → Next.js UI → FastAPI → LangGraph router
+LangGraph → PostgreSQL/pgvector for retrieval
+LangGraph → Neo4j for graph relationships
+LangGraph → DuckDB/pandas for analytics execution
+LangGraph → OpenAI for answer synthesis
+FastAPI → response payload with answer, evidence, charts
+
+13. Detailed architecture by layer
+
+13.1 Presentation layer
+
+Responsibilities:
+	•	chat UI
+	•	dashboard panel
+	•	chart rendering
+	•	query history
+	•	follow-up suggestions
+	•	feedback capture
+
+Key pages:
+	•	Home / Query page
+	•	Session history page
+	•	Insight detail view
+	•	Admin / evaluation page
+
+13.2 API layer
+
+Responsibilities:
+	•	query intake
+	•	session management
+	•	tool execution facade
+	•	chart response serialization
+	•	feedback logging
+
+Endpoints:
+	•	POST /api/query
+	•	GET /api/session/{id}
+	•	GET /api/history
+	•	POST /api/feedback
+	•	GET /api/chart/{id}
+
+13.3 Orchestration layer
+
+Responsibilities:
+	•	classify query
+	•	retrieve context
+	•	decide tool plan
+	•	call graph/SQL/vector retrievers
+	•	synthesize response
+	•	update memory
+
+Suggested graph nodes:
+	•	classifier
+	•	sql_analytics_agent
+	•	rag_retriever_agent
+	•	graph_agent
+	•	synthesis_agent
+	•	chart_agent
+	•	memory_updater
+
+13.4 Data access layer
+
+Responsibilities:
+	•	query Postgres tables
+	•	perform vector similarity search with pgvector
+	•	run graph traversals in Neo4j
+	•	run metrics queries in DuckDB / Postgres
+
+14. Data model
+
+14.1 PostgreSQL schema
+
+users
+	•	id
+	•	email
+	•	created_at
+
+chat_sessions
+	•	id
+	•	user_id
+	•	title
+	•	created_at
+	•	updated_at
+
+messages
+	•	id
+	•	session_id
+	•	role
+	•	content
+	•	created_at
+
+session_summaries
+	•	session_id
+	•	summary
+	•	updated_at
+
+business_documents
+	•	id
+	•	source_type
+	•	title
+	•	raw_content
+	•	metadata_json
+	•	created_at
+
+document_chunks
+	•	id
+	•	document_id
+	•	chunk_text
+	•	chunk_index
+	•	embedding vector
+	•	metadata_json
+
+business_metrics_catalog
+	•	id
+	•	metric_name
+	•	definition
+	•	formula
+	•	owner
+	•	refresh_frequency
+
+sales_records
+	•	id
+	•	order_date
+	•	region
+	•	product_id
+	•	customer_id
+	•	revenue
+	•	quantity
+	•	channel
+
+products
+	•	product_id
+	•	product_name
+	•	category
+	•	price_band
+
+customers
+	•	customer_id
+	•	segment
+	•	geography
+	•	demographic_group
+
+14.2 Neo4j model
+
+Nodes
+	•	Customer
+	•	Product
+	•	Region
+	•	Segment
+	•	Category
+
+Relationships
+	•	(:Customer)-[:BOUGHT]->(:Product)
+	•	(:Customer)-[:BELONGS_TO]->(:Segment)
+	•	(:Customer)-[:LOCATED_IN]->(:Region)
+	•	(:Product)-[:IN_CATEGORY]->(:Category)
+	•	(:Product)-[:SOLD_IN]->(:Region)
+
+15. Retrieval strategy
+
+15.1 RAG retrieval
+
+Use Postgres + pgvector for:
+	•	business glossary retrieval
+	•	metric definition lookup
+	•	prior summary retrieval
+	•	schema note retrieval
+	•	document evidence lookup
+
+Retrieval flow:
+	1.	Embed user query
+	2.	Search top-k chunks
+	3.	rerank by metadata relevance
+	4.	pass best context to LLM
+
+15.2 Graph retrieval
+
+Use Neo4j when the question implies relationships, such as:
+	•	“Which segments are connected to declining products?”
+	•	“How are enterprise customers connected to premium product growth?”
+
+15.3 Hybrid retrieval
+
+For mixed queries:
+	•	metric query runs in DuckDB/Postgres
+	•	graph query runs in Neo4j
+	•	text evidence comes from pgvector
+	•	synthesis combines all outputs
+
+16. Session memory design
+
+Short-term memory
+
+Most recent 6–10 turns from messages
+
+Long-term memory
+
+Rolling summary in session_summaries
+
+Memory update policy
+	•	update summary every 4–6 turns
+	•	compress prior messages
+	•	preserve named entities, metrics, timeframes, user intent
+
+17. MCP usage
+
+MCP will be used to expose tools cleanly to the orchestration layer.
+
+Initial MCP tools:
+	•	run_sql_analytics
+	•	vector_search_docs
+	•	graph_lookup_entities
+	•	generate_chart_spec
+	•	fetch_metric_definition
+
+Why this matters:
+	•	clear tool contract
+	•	modern protocol layer
+	•	easier extensibility and resume signal
+
+18. API contracts
+
+POST /api/query
+
+Request:
+	•	session_id
+	•	user_query
+	•	selected_dataset
+	•	chart_preference
+	•	optional time_range
+
+Response:
+	•	answer
+	•	citations
+	•	metrics_used
+	•	chart_spec
+	•	follow_up_questions
+	•	session_id
+	•	tool_trace
+
+POST /api/feedback
+
+Request:
+	•	session_id
+	•	message_id
+	•	rating
+	•	feedback_text
+
+Response:
+	•	success boolean
+
+19. UX requirements
+
+Query page
+	•	primary chat input
+	•	chart toggle
+	•	recent session sidebar
+	•	result card with evidence section
+	•	visualization pane
+	•	follow-up suggestions
+
+Response card sections
+	•	Summary
+	•	Key insights
+	•	Supporting evidence
+	•	Chart
+	•	Recommended actions
+	•	Suggested follow-ups
+
+20. Failure handling
+
+Retrieval failure
+
+Return:
+	•	best-effort answer with explicit limitation message
+
+Graph failure
+
+Fallback to non-graph answer path
+
+LLM timeout
+
+Return:
+	•	partial results if available
+	•	retry hint
+
+No relevant context found
+
+Return:
+	•	“insufficient data” explanation
+	•	suggested rephrase
+
+21. Security and compliance
+
+V1
+	•	local/dev mode
+	•	single-user or lightweight user model
+
+Future
+	•	role-based access
+	•	tenant isolation
+	•	audit logs
+	•	field masking
+	•	query execution logging
+	•	prompt injection hardening for tools
+
+22. Evaluation plan
+
+The source doc explicitly calls for model evaluation, including use of QAEvalChain.  ￼
+
+Evaluation dimensions:
+	•	grounding
+	•	answer correctness
+	•	chart relevance
+	•	retrieval precision
+	•	follow-up consistency
+	•	memory relevance
+
+Evaluation datasets:
+	•	curated business questions
+	•	golden answers
+	•	expected chart types
+	•	expected source references
+
+23. MVP scope
+
+Included in V1
+	•	Next.js UI
+	•	FastAPI backend
+	•	LangGraph orchestration
+	•	PostgreSQL + pgvector RAG
+	•	DuckDB/pandas analytics
+	•	session memory in Postgres
+	•	charts
+	•	evaluation hooks
+
+Optional in V1.5
+	•	Neo4j
+	•	MCP tool layer
+	•	user auth
+	•	admin evaluation dashboard
+
+24. Milestones
+
+Milestone 1: Foundation
+	•	repo setup
+	•	frontend shell
+	•	backend shell
+	•	Postgres schema
+	•	pgvector setup
+
+Milestone 2: Core retrieval
+	•	chunking pipeline
+	•	embedding generation
+	•	similarity search
+	•	prompt templates
+
+Milestone 3: Query orchestration
+	•	classifier
+	•	analytics tool
+	•	synthesis path
+	•	session memory
+
+Milestone 4: UI and charts
+	•	answer page
+	•	chart rendering
+	•	session history
+
+Milestone 5: Advanced reasoning
+	•	Neo4j integration
+	•	hybrid retrieval
+	•	evaluation pipeline
+
+25. Suggested implementation order
+
+Start coding in this order:
+	1.	PostgreSQL schema + pgvector
+	2.	FastAPI backend
+	3.	Document chunking + embeddings
+	4.	basic RAG endpoint
+	5.	DuckDB/pandas analytics tools
+	6.	LangGraph orchestration
+	7.	Next.js frontend
+	8.	session memory
+	9.	Neo4j
+	10.	MCP
+	11.	evaluation + polishing
+
